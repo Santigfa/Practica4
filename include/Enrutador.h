@@ -1,34 +1,35 @@
-#include "../include/Enrutador.h"
-#include <iostream>
+#ifndef ENRUTADOR_H
+#define ENRUTADOR_H
 
+#include <string>
+#include <vector>
 using namespace std;
 
-Enrutador::Enrutador() {}
+class Enrutador
+{
+private:
+    string id;
 
-Enrutador::Enrutador(string id) {
-    this->id = id;
-}
+    vector<string> vecinos;
+    vector<int> costos;
+    vector<string> destinos;
+    vector<int> costosTabla;
+    vector<string> getVecinos();
+    vector<int> getCostos();
 
-void Enrutador::agregarVecino(string id, int costo) {
-    vecinos[id] = costo;
-}
 
-void Enrutador::eliminarVecino(string id) {
-    vecinos.erase(id);
-}
+public:
+    Enrutador();
+    Enrutador(string id);
 
-map<string, int> Enrutador::obtenerVecinos() {
-    return vecinos;
-}
+    string getId();
 
-void Enrutador::actualizarTablaCostos(map<string, int> tabla) {
-    tablaCostos = tabla;
-}
+    void agregarVecino(string vecino, int costo);
+    void imprimirVecinos();
+    void setCosto(string destino, int costo);
+    void imprimirTabla();
+    void eliminarVecino(string vecino);
 
-void Enrutador::imprimirTabla() {
-    cout << "Enrutador " << id << endl;
+};
 
-    for (auto &par : tablaCostos) {
-        cout << par.first << " -> " << par.second << endl;
-    }
-}
+#endif
